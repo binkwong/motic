@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<!--
+==================================================================================
+Motic 软件下载中心 · 静态网站
+
+【怎么改内容】
+  推荐：打开同目录下的 admin.html 可视化管理页，改完点“导出 data.js”，
+        用导出的文件替换本目录的 data.js 即可。
+  也可以直接编辑 data.js 里的 SITE 和 CATALOG：
+
+  1. SITE.demoNotice：示例数据提示条。把示例内容全部替换后改成 false 即可隐藏。
+  2. CATALOG：左侧目录树。分组用 children 嵌套；带 versions 的即为可下载页面。
+  3. 网盘链接：填在对应版本的 files[].url 里，例如：
+       { label: "Windows 安装包（百度网盘）", url: "https://pan.baidu.com/s/1AbCdEf", code: "8g2k" }
+     url 留空时按钮显示为灰色“链接待填写”，不会跳转。
+     code 是提取码，留空则不显示。
+  4. versions 数组请按时间从新到旧排列，第一个版本会自动标注“最新版本”。
+  5. 页面地址使用哈希路由，例如 #/p/interactive-windows，部署时无需任何后端或重写规则。
+  6. 部署时把 index.html 和 data.js 一起上传到服务器；admin.html 可留在本机维护用。
+==================================================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motic 软件下载中心</title>
+<style>
+  :root{
+    --red:#c8102e;
+    --red-dark:#9e0c24;
+    --red-light:#fdeef1;
+    --ink:#1f2328;
+    --muted:#6b7280;
+    --line:#e6e8ec;
+    --bg:#f6f7f9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.7;
+  }
+  a{text-decoration:none;color:inherit}
+  button,input{font-family:inherit}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:#fff;border-bottom:3px solid var(--red);
+    box-shadow:0 2px 10px rgba(0,0,0,.04);
+  }
+  .topbar-inner{
+    max-width:1280px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:36px;height:36px;border-radius:8px;background:var(--red);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:18px;letter-spacing:-1px;
+  }
+  .brand-text{font-size:20px;font-weight:700;letter-spacing:.3px}
+  .brand-text .motic{color:var(--red)}
+  .brand-text .sep{color:#d1d5db;font-weight:400;margin:0 8px}
+  .topbar-note{font-size:13px;color:var(--muted)}
+  .nav-toggle{
+    display:none;border:1px solid var(--red);background:#fff;color:var(--red);
+    border-radius:6px;padding:6px 12px;cursor:pointer;font-size:14px;
+  }
+
+  /* ---------- 布局 ---------- */
+  .shell{
+    max-width:1280px;margin:0 auto;padding:24px;
+    display:grid;grid-template-columns:262px minmax(0,1fr);gap:24px;align-items:start;
+  }
+  .sidebar{
+    position:sticky;top:92px;
+    background:linear-gradient(180deg,#c8102e 0%,#ad0c27 100%);
+    color:#fff;border-radius:10px;overflow:hidden;
+    box-shadow:0 6px 18px rgba(160,10,35,.15);
+  }
+  .side-title{
+    padding:14px 16px 10px;font-weight:700;letter-spacing:1px;font-size:15px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .side-title span:last-child{font-size:11px;font-weight:400;opacity:.7;letter-spacing:0}
+  .side-search{margin:0 12px 12px;position:relative}
+  .side-search input{
+    width:100%;padding:8px 10px 8px 30px;border-radius:6px;
+    border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.14);color:#fff;font-size:13px;outline:none;
+  }
+  .side-search input::placeholder{color:rgba(255,255,255,.7)}
+  .side-search input:focus{background:rgba(255,255,255,.22);border-color:#fff}
+  .side-search .ico{
+    position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    font-size:13px;opacity:.8;
+  }
+  .nav-scroll{max-height:calc(100vh - 210px);overflow:auto;padding-bottom:10px}
+  .nav-scroll::-webkit-scrollbar{width:6px}
+  .nav-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:3px}
+  .nav-group-title{
+    width:100%;border:0;background:transparent;color:#fff;cursor:pointer;
+    display:flex;align-items:center;gap:8px;text-align:left;
+    padding:9px 12px;font-size:14px;font-weight:700;
+  }
+  .nav-group-title:hover{background:rgba(0,0,0,.1)}
+  .caret{display:inline-block;transition:transform .18s;font-size:11px;opacity:.85;width:10px}
+  .caret.open{transform:rotate(90deg)}
+  .nav-children.collapsed{display:none}
+  .nav-leaf{
+    display:block;position:relative;
+    padding:7px 12px 7px 34px;font-size:13.5px;color:rgba(255,255,255,.86);
+    border-left:3px solid transparent;
+  }
+  .nav-leaf:hover{background:rgba(0,0,0,.12);color:#fff}
+  .nav-leaf.active{background:rgba(0,0,0,.27);color:#fff;font-weight:700;border-left-color:#fff}
+  .nav-empty{padding:10px 16px;font-size:13px;opacity:.8}
+
+  /* ---------- 内容通用 ---------- */
+  .main{min-width:0}
+  .crumb{font-size:13px;color:var(--muted);margin:2px 0 14px}
+  .crumb a:hover{color:var(--red)}
+  .crumb .cur{color:var(--ink)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px}
+  .hero{
+    position:relative;overflow:hidden;
+    background:var(--red);color:#fff;border-radius:10px;padding:26px 28px;
+    box-shadow:0 6px 18px rgba(160,10,35,.12);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-50px;top:-80px;width:240px;height:240px;
+    border-radius:50%;background:rgba(255,255,255,.07);
+  }
+  .hero-eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+  .hero h1{margin:5px 0 6px;font-size:27px;line-height:1.35}
+  .hero p{margin:0;font-size:14px;color:rgba(255,255,255,.92);max-width:760px;position:relative;z-index:1}
+  .hero-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+  .btn-outline{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid rgba(255,255,255,.8);color:#fff;border-radius:6px;
+    padding:7px 14px;font-size:13px;font-weight:600;
+  }
+  .btn-outline:hover{background:rgba(255,255,255,.16)}
+  .demo-notice{
+    margin-top:16px;padding:10px 14px;border-radius:8px;
+    background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;
+  }
+  .section-bar{
+    margin:22px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .section-bar h2{
+    margin:0;font-size:17px;padding:8px 16px;
+    background:var(--red);color:#fff;border-radius:6px 6px 0 0;
+  }
+  .section-bar .hint{font-size:12.5px;color:var(--muted)}
+  .section-line{height:3px;background:var(--red);border-radius:0 0 4px 4px;margin-top:-12px;margin-bottom:16px;opacity:.35}
+
+  /* ---------- 版本块 ---------- */
+  .version-card{margin-bottom:16px;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff}
+  .version-head{
+    display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+    padding:13px 20px;border-bottom:1px solid var(--line);background:#fff;
+  }
+  .version-head h3{margin:0;font-size:18px;color:var(--red-dark)}
+  .version-date{font-size:13px;color:var(--muted)}
+  .badge{
+    font-size:12px;line-height:1.4;padding:2px 9px;border-radius:20px;
+    background:var(--red);color:#fff;font-weight:600;
+  }
+  .badge.gray{background:#eef0f3;color:#6b7280}
+  .version-body{padding:16px 20px 20px}
+  .changelog{margin:0 0 16px;padding-left:20px;color:#374151}
+  .changelog li{margin:3px 0}
+  .changelog li::marker{color:var(--red)}
+  .dl-row{
+    display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+    padding-top:14px;border-top:1px dashed var(--line);
+  }
+  .btn-download{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--red);color:#fff;border-radius:6px;
+    padding:9px 18px;font-size:14px;font-weight:600;
+    transition:background .18s,transform .18s;
+  }
+  .btn-download:hover{background:var(--red-dark);transform:translateY(-1px)}
+  .btn-download.todo{background:#d1d5db;color:#fff;cursor:not-allowed;transform:none}
+  .code-tip{
+    font-size:13px;color:#b91c1c;background:var(--red-light);
+    border:1px solid #f8d7dd;border-radius:5px;padding:3px 9px;
+  }
+
+  /* ---------- 首页 ---------- */
+  .home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+  .cat-card{overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff}
+  .cat-card-head{background:var(--red);color:#fff;padding:11px 16px;font-weight:700}
+  .cat-card-head small{float:right;font-weight:400;opacity:.8;font-size:12px}
+  .cat-card-body{padding:10px 14px 14px}
+  .chip{
+    display:block;padding:7px 10px;margin-top:6px;border-radius:5px;
+    background:#fafafa;border:1px solid #eee;font-size:14px;
+  }
+  .chip:hover{border-color:var(--red);color:var(--red);background:var(--red-light)}
+  .recent-list{padding:6px 18px 14px}
+  .recent-item{
+    display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);
+  }
+  .recent-item:last-child{border-bottom:0}
+  .recent-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+  .recent-name{flex:1;min-width:0}
+  .recent-name a:hover{color:var(--red)}
+  .recent-ver{font-size:13px;color:var(--red-dark);font-weight:600;white-space:nowrap}
+  .recent-date{font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+  /* ---------- 页脚 ---------- */
+  .footer{
+    max-width:1280px;margin:10px auto 0;padding:20px 24px 30px;
+    text-align:center;font-size:12.5px;color:var(--muted);
+  }
+  .footer b{color:var(--red)}
+
+  @media(max-width:900px){
+    .shell{grid-template-columns:1fr;padding:16px}
+    .nav-toggle{display:inline-block}
+    .topbar-note{display:none}
+    .sidebar{position:static;display:none}
+    body.nav-open .sidebar{display:block}
+    .nav-scroll{max-height:none}
+    .topbar-inner{padding:11px 16px}
+    .hero h1{font-size:23px}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-text"><span class="motic">Motic</span><span class="sep">|</span>软件下载中心</div>
+    </div>
+    <div class="topbar-note">官方软件与相机固件下载</div>
+    <button class="nav-toggle" id="navToggle" type="button">目录导航</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-title"><span>软件目录</span><span>DOWNLOAD MENU</span></div>
+    <div class="side-search">
+      <span class="ico">⌕</span>
+      <input id="navSearch" type="search" placeholder="搜索软件名称" autocomplete="off">
+    </div>
+    <div class="nav-scroll" id="navScroll"></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+
+<footer class="footer">© 2026 <b>Motic</b> 软件下载中心 · 软件与固件请以对应版本说明为准</footer>
+
+<script src="data.js"></script>
+<script>
+/* ==========================================================================
+   3. 页面逻辑（一般不需要修改）
+   ========================================================================== */
+const mainEl = document.getElementById("main");
+const navScroll = document.getElementById("navScroll");
+const navSearch = document.getElementById("navSearch");
+const openGroups = new Set();
+const pages = [];
+let activeId = "home";
+
+(function init(){
+  (function walk(nodes, parents){
+    nodes.forEach(n=>{
+      if(n.children){ openGroups.add(n.id); walk(n.children, parents.concat(n)); }
+      else { pages.push({page:n, parents:parents}); }
+    });
+  })(CATALOG, []);
+})();
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function findPage(id){ return pages.find(p=>p.page.id===id); }
+function leafCount(node){ return node.children ? node.children.reduce((s,c)=>s+leafCount(c),0) : 1; }
+
+function renderNav(filter){
+  const f = (filter||"").trim().toLowerCase();
+  function nodesHtml(nodes, depth){
+    let html = "";
+    nodes.forEach(n=>{
+      if(n.children){
+        const selfMatch = !f || n.name.toLowerCase().includes(f);
+        const childHtml = nodesHtml(n.children, depth+1);
+        if(f && !selfMatch && !childHtml) return;
+        const open = f ? true : openGroups.has(n.id);
+        html += '<div class="nav-group">'
+          + '<button class="nav-group-title" type="button" data-group="'+esc(n.id)+'" style="padding-left:'+(12+depth*14)+'px">'
+          + '<span class="caret '+(open?"open":"")+'">▶</span><span>'+esc(n.name)+'</span></button>'
+          + '<div class="nav-children '+(open?"":"collapsed")+'">'+childHtml+'</div></div>';
+      } else {
+        if(f && !n.name.toLowerCase().includes(f) && !n.id.toLowerCase().includes(f)) return;
+        html += '<a class="nav-leaf '+(activeId===n.id?"active":"")+'" href="#/p/'+esc(n.id)+'" '
+          + 'style="padding-left:'+(34+depth*12)+'px">'+esc(n.name)+'</a>';
+      }
+    });
+    return html;
+  }
+  const homeActive = activeId==="home" ? " active" : "";
+  const body = nodesHtml(CATALOG, 0);
+  navScroll.innerHTML = '<a class="nav-leaf'+homeActive+'" href="#/home" style="padding-left:20px;font-weight:700">🏠 下载首页</a>'
+    + (body || '<div class="nav-empty">没有匹配的软件</div>');
+}
+
+function fileButtons(files){
+  if(!files || !files.length) return "";
+  return '<div class="dl-row">' + files.map(f=>{
+    const url = esc(f.url||"").trim();
+    const btn = url
+      ? '<a class="btn-download" href="'+url+'" target="_blank" rel="noopener noreferrer">↓ '+esc(f.label||"网盘下载")+'</a>'
+      : '<span class="btn-download todo" title="请在 CATALOG 的 files[].url 中填写网盘链接">↓ '+esc(f.label||"网盘下载")+'（链接待填写）</span>';
+    const code = f.code ? '<span class="code-tip">提取码：'+esc(f.code)+'</span>' : "";
+    return btn+code;
+  }).join("") + '</div>';
+}
+
+function demoBanner(){
+  return SITE.demoNotice
+    ? '<div class="demo-notice">提示：当前版本日志与下载链接均为示例占位内容。请在源码的 CATALOG 中替换；完成后将 SITE.demoNotice 改为 false 隐藏本提示。</div>'
+    : "";
+}
+
+function renderHome(){
+  activeId = "home";
+  const cards = CATALOG.map(group=>{
+    const links = [];
+    (function collect(nodes){
+      nodes.forEach(n=> n.children ? collect(n.children) : links.push(n));
+    })(group.children);
+    return '<div class="cat-card"><div class="cat-card-head">'+esc(group.name)
+      + '<small>'+links.length+' 项</small></div><div class="cat-card-body">'
+      + links.map(p=>'<a class="chip" href="#/p/'+esc(p.id)+'">'+esc(p.name)+' &nbsp;›</a>').join("")
+      + '</div></div>';
+  }).join("");
+
+  const recent = pages.map(p=>({p:p, v:p.page.versions[0]}))
+    .filter(x=>x.v)
+    .sort((a,b)=>String(b.v.date).localeCompare(String(a.v.date)))
+    .slice(0,6)
+    .map(x=>{
+      const label = x.p.parents.map(q=>q.name).concat(x.p.page.name).join(" / ");
+      return '<div class="recent-item"><span class="recent-dot"></span>'
+        + '<span class="recent-name"><a href="#/p/'+esc(x.p.page.id)+'">'+esc(label)+'</a></span>'
+        + '<span class="recent-ver">'+esc(x.v.version)+'</span>'
+        + '<span class="recent-date">'+esc(x.v.date)+'</span></div>';
+    }).join("");
+
+  mainEl.innerHTML =
+      '<div class="crumb"><span class="cur">下载首页</span></div>'
+    + '<div class="hero"><div class="hero-eyebrow">MOTIC SOFTWARE DOWNLOAD</div>'
+    + '<h1><span style="color:#fff">Motic</span> 软件下载中心</h1>'
+    + '<p>提供互动软件、Analysis 系列软件、通用软件、数字切片系列软件以及 X 相机固件的版本说明与下载入口。请在左侧目录中选择对应产品。</p></div>'
+    + demoBanner()
+    + '<div class="section-bar"><h2>软件分类</h2><span class="hint">共 '+pages.length+' 个下载页面</span></div>'
+    + '<div class="section-line"></div>'
+    + '<div class="home-grid">'+cards+'</div>'
+    + '<div class="section-bar"><h2>最近更新</h2></div><div class="section-line"></div>'
+    + '<div class="card recent-list">'+recent+'</div>';
+}
+
+function renderPage(entry){
+  activeId = entry.page.id;
+  const page = entry.page;
+  const path = entry.parents.map(q=>'<span>'+esc(q.name)+'</span>').join(' <span style="color:#cbd5e1">/</span> ');
+  const latest = page.versions[0];
+  const versions = page.versions.map((v,i)=>{
+    const notes = (v.notes||[]).map(n=>'<li>'+esc(n)+'</li>').join("");
+    return '<article class="version-card">'
+      + '<div class="version-head"><h3>'+esc(v.version)+'</h3>'
+      + '<span class="version-date">'+esc(v.date)+'</span>'
+      + (i===0 ? '<span class="badge">最新版本</span>' : '<span class="badge gray">历史版本</span>')
+      + '</div><div class="version-body"><ul class="changelog">'+notes+'</ul>'
+      + fileButtons(v.files)+'</div></article>';
+  }).join("");
+
+  mainEl.innerHTML =
+      '<div class="crumb"><a href="#/home">下载首页</a> <span style="color:#cbd5e1">/</span> '
+      + path + ' <span style="color:#cbd5e1">/</span> <span class="cur">'+esc(page.name)+'</span></div>'
+    + '<div class="hero"><div class="hero-eyebrow">'+esc(entry.parents.map(q=>q.name).join(" / "))+'</div>'
+      + '<h1>'+esc(page.name)+'</h1><p>'+esc(page.desc||"版本更新日志与下载入口。")+'</p>'
+      + (page.folder ? '<div class="hero-actions"><a class="btn-outline" href="'+esc(page.folder)+'" target="_blank" rel="noopener noreferrer">☁ 打开网盘文件夹</a></div>' : '')
+      + '</div>'
+    + demoBanner()
+    + '<div class="section-bar"><h2>版本更新日志</h2>'
+      + '<span class="hint">'+(latest ? '当前最新版本 '+esc(latest.version)+' · '+esc(latest.date) : '')+'</span></div>'
+    + '<div class="section-line"></div>'
+    + versions;
+}
+
+function route(){
+  const hash = location.hash.replace(/^#\/?/,"");
+  const entry = hash.startsWith("p/") ? findPage(hash.slice(2)) : null;
+  if(entry) renderPage(entry); else renderHome();
+  renderNav(navSearch.value);
+  document.body.classList.remove("nav-open");
+  window.scrollTo({top:0, behavior:"auto"});
+}
+
+navScroll.addEventListener("click", e=>{
+  const btn = e.target.closest("[data-group]");
+  if(!btn) return;
+  const id = btn.getAttribute("data-group");
+  if(openGroups.has(id)) openGroups.delete(id); else openGroups.add(id);
+  renderNav(navSearch.value);
+});
+navSearch.addEventListener("input", ()=>renderNav(navSearch.value));
+document.getElementById("navToggle").addEventListener("click", ()=>document.body.classList.toggle("nav-open"));
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
