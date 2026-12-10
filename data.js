@@ -182,30 +182,15 @@ const CATALOG = [
         "folder": "",
         "versions": [
           {
-            "version": "v3.1.6",
-            "date": "2026-11-10",
+            "version": "v3.1.1.153",
+            "date": "2026-09-27",
             "notes": [
-              "【示例日志】请在此填写本次版本的新增功能",
-              "【示例日志】修复部分环境下的兼容性问题"
+              "无"
             ],
             "files": [
               {
                 "label": "Plus 3.1 安装包（网盘下载）",
-                "url": "",
-                "code": ""
-              }
-            ]
-          },
-          {
-            "version": "v3.1.5",
-            "date": "2026-08-22",
-            "notes": [
-              "【示例日志】历史版本更新说明"
-            ],
-            "files": [
-              {
-                "label": "Plus 3.1 安装包（网盘下载）",
-                "url": "",
+                "url": "https://www.kdocs.cn/l/cloKPMSibSlx",
                 "code": ""
               }
             ]
@@ -267,7 +252,22 @@ const CATALOG = [
         "name": "DSA 软件",
         "desc": "DSA 数字切片系列软件下载与更新记录。",
         "folder": "",
-        "versions": []
+        "versions": [
+          {
+            "version": "v1.0.8.18b",
+            "date": "2023-02-01",
+            "notes": [
+              "无"
+            ],
+            "files": [
+              {
+                "label": "网盘下载",
+                "url": "https://www.kdocs.cn/l/cfVVFsGZYqRC",
+                "code": ""
+              }
+            ]
+          }
+        ]
       }
     ]
   },
