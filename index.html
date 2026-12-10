@@ -109,6 +109,10 @@ Motic 软件下载中心 · 静态网站
     padding:9px 12px;font-size:14px;font-weight:700;
   }
   .nav-group-title:hover{background:rgba(0,0,0,.1)}
+  .nav-group-title.active{background:rgba(0,0,0,.27);font-weight:700}
+  .nav-group-name{flex:1;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .caret-hit{padding:4px 6px;margin:-4px 0 -4px -6px;cursor:pointer}
+  .caret-hit:hover{background:rgba(255,255,255,.18);border-radius:4px}
   .caret{display:inline-block;transition:transform .18s;font-size:11px;opacity:.85;width:10px}
   .caret.open{transform:rotate(90deg)}
   .nav-children.collapsed{display:none}
@@ -198,6 +202,8 @@ Motic 软件下载中心 · 静态网站
   .home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
   .cat-card{overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff}
   .cat-card-head{background:var(--red);color:#fff;padding:11px 16px;font-weight:700}
+  .cat-card-head a{color:#fff}
+  .cat-card-head a:hover{text-decoration:underline}
   .cat-card-head small{float:right;font-weight:400;opacity:.8;font-size:12px}
   .cat-card-body{padding:10px 14px 14px}
   .chip{
@@ -271,13 +277,17 @@ const navScroll = document.getElementById("navScroll");
 const navSearch = document.getElementById("navSearch");
 const openGroups = new Set();
 const pages = [];
+const groups = [];
 let activeId = "home";
 
 (function init(){
   (function walk(nodes, parents){
     nodes.forEach(n=>{
-      if(n.children){ openGroups.add(n.id); walk(n.children, parents.concat(n)); }
-      else { pages.push({page:n, parents:parents}); }
+      if(n.children){
+        groups.push({group:n, parents:parents});
+        openGroups.add(n.id);
+        walk(n.children, parents.concat(n));
+      } else { pages.push({page:n, parents:parents}); }
     });
   })(CATALOG, []);
 })();
@@ -288,7 +298,15 @@ function esc(s){
     .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
 function findPage(id){ return pages.find(p=>p.page.id===id); }
+function findGroup(id){ return groups.find(g=>g.group.id===id); }
 function leafCount(node){ return node.children ? node.children.reduce((s,c)=>s+leafCount(c),0) : 1; }
+const SEP = ' <span style="color:#cbd5e1">/</span> ';
+function crumbs(parents, current){
+  let h = '<a href="#/home">下载首页</a>';
+  parents.forEach(q=>{ h += SEP + '<a href="#/g/'+esc(q.id)+'">'+esc(q.name)+'</a>'; });
+  if(current) h += SEP + '<span class="cur">'+esc(current)+'</span>';
+  return h;
+}
 
 function renderNav(filter){
   const f = (filter||"").trim().toLowerCase();
@@ -301,8 +319,9 @@ function renderNav(filter){
         if(f && !selfMatch && !childHtml) return;
         const open = f ? true : openGroups.has(n.id);
         html += '<div class="nav-group">'
-          + '<button class="nav-group-title" type="button" data-group="'+esc(n.id)+'" style="padding-left:'+(12+depth*14)+'px">'
-          + '<span class="caret '+(open?"open":"")+'">▶</span><span>'+esc(n.name)+'</span></button>'
+          + '<div class="nav-group-title'+(activeId===n.id?" active":"")+'" style="padding-left:'+(12+depth*14)+'px">'
+          + '<span class="caret-hit" data-toggle="'+esc(n.id)+'"><span class="caret '+(open?"open":"")+'">▶</span></span>'
+          + '<a class="nav-group-name" href="#/g/'+esc(n.id)+'">'+esc(n.name)+'</a></div>'
           + '<div class="nav-children '+(open?"":"collapsed")+'">'+childHtml+'</div></div>';
       } else {
         if(f && !n.name.toLowerCase().includes(f) && !n.id.toLowerCase().includes(f)) return;
@@ -332,7 +351,7 @@ function fileButtons(files){
 
 function demoBanner(){
   return SITE.demoNotice
-    ? '<div class="demo-notice">提示：当前版本日志与下载链接均为示例占位内容。请在源码的 CATALOG 中替换；完成后将 SITE.demoNotice 改为 false 隐藏本提示。</div>'
+    ? '<div class="demo-notice">提示：当前版本日志与下载链接均为示例占位内容。请在 admin.html 管理页（或 data.js）中替换；完成后把 SITE.demoNotice 改为 false 即可隐藏本提示。</div>'
     : "";
 }
 
@@ -343,7 +362,7 @@ function renderHome(){
     (function collect(nodes){
       nodes.forEach(n=> n.children ? collect(n.children) : links.push(n));
     })(group.children);
-    return '<div class="cat-card"><div class="cat-card-head">'+esc(group.name)
+    return '<div class="cat-card"><div class="cat-card-head"><a href="#/g/'+esc(group.id)+'">'+esc(group.name)+'</a>'
       + '<small>'+links.length+' 项</small></div><div class="cat-card-body">'
       + links.map(p=>'<a class="chip" href="#/p/'+esc(p.id)+'">'+esc(p.name)+' &nbsp;›</a>').join("")
       + '</div></div>';
@@ -374,10 +393,36 @@ function renderHome(){
     + '<div class="card recent-list">'+recent+'</div>';
 }
 
+function renderGroupPage(entry){
+  activeId = entry.group.id;
+  const g = entry.group;
+  const children = g.children || [];
+  const cards = children.map(n=>{
+    if(n.children){
+      return '<a class="cat-card" href="#/g/'+esc(n.id)+'"><div class="cat-card-head">'+esc(n.name)
+        + '<small>子目录</small></div><div class="cat-card-body">包含 '+n.children.length+' 个条目 &nbsp;›</div></a>';
+    }
+    const v = n.versions && n.versions[0];
+    return '<a class="cat-card" href="#/p/'+esc(n.id)+'"><div class="cat-card-head">'+esc(n.name)
+      + '<small>'+(v ? esc(v.version) : '暂无版本')+'</small></div><div class="cat-card-body">'
+      + esc(n.desc || '查看版本更新日志与下载入口')
+      + (v ? '<div style="font-size:12px;color:var(--muted);margin-top:6px">更新于 '+esc(v.date)+'</div>' : '')
+      + '</div></a>';
+  }).join("");
+  mainEl.innerHTML =
+      '<div class="crumb">'+crumbs(entry.parents, g.name)+'</div>'
+    + '<div class="hero"><div class="hero-eyebrow">SOFTWARE CATEGORY</div>'
+      + '<h1>'+esc(g.name)+'</h1><p>'+esc(g.desc || '该分类下的软件与固件下载入口。')+'</p></div>'
+    + demoBanner()
+    + '<div class="section-bar"><h2>包含内容</h2><span class="hint">共 '+children.length+' 项</span></div>'
+    + '<div class="section-line"></div>'
+    + (cards || '<div class="card" style="padding:24px;text-align:center;color:var(--muted)">该分类下暂时没有内容</div>')
+    + '<div class="home-grid">'+cards+'</div>';
+}
+
 function renderPage(entry){
   activeId = entry.page.id;
   const page = entry.page;
-  const path = entry.parents.map(q=>'<span>'+esc(q.name)+'</span>').join(' <span style="color:#cbd5e1">/</span> ');
   const latest = page.versions[0];
   const versions = page.versions.map((v,i)=>{
     const notes = (v.notes||[]).map(n=>'<li>'+esc(n)+'</li>').join("");
@@ -390,8 +435,7 @@ function renderPage(entry){
   }).join("");
 
   mainEl.innerHTML =
-      '<div class="crumb"><a href="#/home">下载首页</a> <span style="color:#cbd5e1">/</span> '
-      + path + ' <span style="color:#cbd5e1">/</span> <span class="cur">'+esc(page.name)+'</span></div>'
+      '<div class="crumb">'+crumbs(entry.parents, page.name)+'</div>'
     + '<div class="hero"><div class="hero-eyebrow">'+esc(entry.parents.map(q=>q.name).join(" / "))+'</div>'
       + '<h1>'+esc(page.name)+'</h1><p>'+esc(page.desc||"版本更新日志与下载入口。")+'</p>'
       + (page.folder ? '<div class="hero-actions"><a class="btn-outline" href="'+esc(page.folder)+'" target="_blank" rel="noopener noreferrer">☁ 打开网盘文件夹</a></div>' : '')
@@ -405,17 +449,23 @@ function renderPage(entry){
 
 function route(){
   const hash = location.hash.replace(/^#\/?/,"");
-  const entry = hash.startsWith("p/") ? findPage(hash.slice(2)) : null;
-  if(entry) renderPage(entry); else renderHome();
+  if(hash.startsWith("p/")){
+    const entry = findPage(hash.slice(2));
+    if(entry) renderPage(entry); else renderHome();
+  } else if(hash.startsWith("g/")){
+    const entry = findGroup(hash.slice(2));
+    if(entry) renderGroupPage(entry); else renderHome();
+  } else renderHome();
   renderNav(navSearch.value);
   document.body.classList.remove("nav-open");
   window.scrollTo({top:0, behavior:"auto"});
 }
 
 navScroll.addEventListener("click", e=>{
-  const btn = e.target.closest("[data-group]");
-  if(!btn) return;
-  const id = btn.getAttribute("data-group");
+  const toggle = e.target.closest("[data-toggle]");
+  if(!toggle) return;
+  e.preventDefault();
+  const id = toggle.getAttribute("data-toggle");
   if(openGroups.has(id)) openGroups.delete(id); else openGroups.add(id);
   renderNav(navSearch.value);
 });
