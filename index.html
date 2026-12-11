@@ -24,6 +24,7 @@ Motic 软件下载中心 · 静态网站
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Motic 软件下载中心</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='8'%20fill='%23c8102e'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Arial,sans-serif'%20font-size='40'%20font-weight='bold'%20fill='white'%20text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --red:#c8102e;
@@ -85,9 +86,7 @@ Motic 软件下载中心 · 静态网站
   }
   .side-title{
     padding:14px 16px 10px;font-weight:700;letter-spacing:1px;font-size:15px;
-    display:flex;align-items:center;justify-content:space-between;
   }
-  .side-title span:last-child{font-size:11px;font-weight:400;opacity:.7;letter-spacing:0}
   .side-search{margin:0 12px 12px;position:relative}
   .side-search input{
     width:100%;padding:8px 10px 8px 30px;border-radius:6px;
@@ -123,6 +122,7 @@ Motic 软件下载中心 · 静态网站
   }
   .nav-leaf:hover{background:rgba(0,0,0,.12);color:#fff}
   .nav-leaf.active{background:rgba(0,0,0,.27);color:#fff;font-weight:700;border-left-color:#fff}
+  .nav-home-ico{width:15px;height:15px;vertical-align:-2px;margin-right:8px;fill:#fff}
   .nav-empty{padding:10px 16px;font-size:13px;opacity:.8}
 
   /* ---------- 内容通用 ---------- */
@@ -140,7 +140,6 @@ Motic 软件下载中心 · 静态网站
     content:"";position:absolute;right:-50px;top:-80px;width:240px;height:240px;
     border-radius:50%;background:rgba(255,255,255,.07);
   }
-  .hero-eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
   .hero h1{margin:5px 0 6px;font-size:27px;line-height:1.35}
   .hero p{margin:0;font-size:14px;color:rgba(255,255,255,.92);max-width:760px;position:relative;z-index:1}
   .hero-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
@@ -165,7 +164,8 @@ Motic 软件下载中心 · 静态网站
   .section-line{height:3px;background:var(--red);border-radius:0 0 4px 4px;margin-top:-12px;margin-bottom:16px;opacity:.35}
 
   /* ---------- 版本块 ---------- */
-  .version-card{margin-bottom:16px;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff}
+  .version-card{margin-bottom:16px;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff;scroll-margin-top:96px}
+  .version-card.focus{box-shadow:0 0 0 3px rgba(200,16,46,.25);border-color:var(--red)}
   .version-head{
     display:flex;align-items:center;flex-wrap:wrap;gap:10px;
     padding:13px 20px;border-bottom:1px solid var(--line);background:#fff;
@@ -211,6 +211,34 @@ Motic 软件下载中心 · 静态网站
     background:#fafafa;border:1px solid #eee;font-size:14px;
   }
   .chip:hover{border-color:var(--red);color:var(--red);background:var(--red-light)}
+  .chip.todo{color:var(--muted);background:#f6f6f6}
+  .doc-leaf{color:var(--red-dark)}
+  .doc-item{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;margin-bottom:9px;
+    background:#fff;border:1px solid var(--line);border-radius:7px}
+  .doc-item:hover{border-color:var(--red);background:var(--red-light)}
+  .doc-item .doc-ico{color:var(--red);font-size:17px;line-height:1.3;flex:none}
+  .doc-item .doc-name{font-weight:700;color:var(--red-dark);font-size:15px}
+  .doc-item .doc-desc{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .doc-item .doc-arrow{margin-left:auto;color:var(--red);flex:none}
+  .group-block{margin-top:18px}
+  .block-head{margin:0;font-size:15px;padding:10px 14px;background:var(--red);color:#fff;border-radius:6px 6px 0 0}
+  .block-head a{color:#fff}
+  .block-head a:hover{text-decoration:underline}
+  .block-body{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;padding:11px 14px}
+  .ver-list{display:flex;flex-direction:column;gap:7px}
+  .ver-link{display:flex;align-items:center;gap:10px;padding:7px 11px;border:1px solid #f1d5da;
+    border-radius:5px;color:var(--red-dark);font-weight:700;background:#fff}
+  .ver-link:hover{background:var(--red-light);border-color:var(--red)}
+  .ver-date{font-size:12px;color:var(--muted);font-weight:400;margin-left:auto}
+  .mini-badge{font-size:11px;font-weight:600;background:var(--red);color:#fff;border-radius:10px;padding:0 7px}
+  .ver-table{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .ver-row{display:grid;grid-template-columns:1.1fr 1.2fr 130px;gap:12px;align-items:center;
+    padding:9px 14px;border-bottom:1px solid var(--line)}
+  .ver-row:last-child{border-bottom:0}
+  .ver-row.head{background:#fafafa;color:var(--muted);font-size:12px;font-weight:700}
+  .ver-name{font-weight:700;color:#374151}
+  .ver-inline{display:inline-flex;align-items:center;gap:5px;color:var(--red-dark);font-weight:700}
+  .ver-inline:hover{text-decoration:underline}
   .recent-list{padding:6px 18px 14px}
   .recent-item{
     display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);
@@ -229,6 +257,34 @@ Motic 软件下载中心 · 静态网站
   }
   .footer b{color:var(--red)}
 
+  /* ---------- 登录门禁 ---------- */
+  .auth-btn{border:1px solid var(--red);background:#fff;color:var(--red);
+    border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px;font-weight:600}
+  .auth-btn:hover{background:var(--red);color:#fff}
+  .auth-name{font-size:13px;font-weight:700;color:var(--red);
+    padding:5px 10px;background:var(--red-light);border-radius:6px;white-space:nowrap}
+  .auth-name small{font-weight:400;color:var(--muted);margin-left:4px}
+  body.auth-locked .shell,body.auth-locked .footer{display:none}
+  .auth-mask{position:fixed;inset:0;z-index:100;background:var(--bg);
+    display:flex;align-items:center;justify-content:center;padding:20px}
+  .auth-mask[hidden]{display:none}
+  .auth-card{width:100%;max-width:390px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.08)}
+  .auth-card-head{background:var(--red);color:#fff;padding:18px 22px}
+  .auth-card-head h2{margin:0;font-size:19px}
+  .auth-card-head p{margin:4px 0 0;font-size:12.5px;opacity:.85}
+  .auth-card-body{padding:22px}
+  .auth-card-body label{display:block;font-weight:600;margin-bottom:5px;color:#374151}
+  .auth-card-body input{width:100%;padding:10px 12px;border:1px solid #d8dbe0;
+    border-radius:6px;outline:none;margin-bottom:14px;background:#fff;color:var(--ink)}
+  .auth-card-body input:focus{border-color:var(--red);box-shadow:0 0 0 2px var(--red-light)}
+  .auth-submit{width:100%;border:0;background:var(--red);color:#fff;border-radius:6px;
+    padding:11px;cursor:pointer;font-size:15px;font-weight:700}
+  .auth-submit:hover{background:var(--red-dark)}
+  .auth-error{color:#b91c1c;font-size:12.5px;min-height:18px;margin-bottom:8px}
+  .auth-foot{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+  .auth-actions{display:flex;gap:8px;align-items:center}
+
   @media(max-width:900px){
     .shell{grid-template-columns:1fr;padding:16px}
     .nav-toggle{display:inline-block}
@@ -246,16 +302,20 @@ Motic 软件下载中心 · 静态网站
   <div class="topbar-inner">
     <div class="brand">
       <div class="brand-mark">M</div>
-      <div class="brand-text"><span class="motic">Motic</span><span class="sep">|</span>软件下载中心</div>
+      <div class="brand-text" id="brandText"><span class="motic">Motic</span><span class="sep">|</span>软件下载中心</div>
     </div>
-    <div class="topbar-note">官方软件与相机固件下载</div>
+    <div class="topbar-note" id="topNote">官方软件与相机固件下载</div>
+    <div class="auth-actions">
+      <span class="auth-name" id="authName" hidden></span>
+      <button class="auth-btn" id="btnLogout" type="button" hidden>退出登录</button>
+    </div>
     <button class="nav-toggle" id="navToggle" type="button">目录导航</button>
   </div>
 </header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <div class="side-title"><span>软件目录</span><span>DOWNLOAD MENU</span></div>
+    <div class="side-title">软件目录</div>
     <div class="side-search">
       <span class="ico">⌕</span>
       <input id="navSearch" type="search" placeholder="搜索软件名称" autocomplete="off">
@@ -265,8 +325,24 @@ Motic 软件下载中心 · 静态网站
   <main class="main" id="main"></main>
 </div>
 
-<footer class="footer">© 2026 <b>Motic</b> 软件下载中心 · 软件与固件请以对应版本说明为准</footer>
+<footer class="footer" id="footerText">© 2026 <b>Motic</b> 软件下载中心 · 软件与固件请以对应版本说明为准</footer>
 
+<div class="auth-mask" id="loginMask" hidden>
+  <div class="auth-card">
+    <div class="auth-card-head"><h2 id="loginTitle">Motic 软件下载中心</h2><p>请输入账号和密码后访问</p></div>
+    <div class="auth-card-body">
+      <label for="loginUser">用户名</label>
+      <input id="loginUser" type="text" autocomplete="username" placeholder="请输入用户名">
+      <label for="loginPass">密码</label>
+      <input id="loginPass" type="password" autocomplete="current-password" placeholder="请输入密码">
+      <div class="auth-error" id="loginError"></div>
+      <button class="auth-submit" id="btnLogin" type="button">登 录</button>
+      <div class="auth-foot">账号由管理员分配，请勿泄露</div>
+    </div>
+  </div>
+</div>
+
+<script src="auth.js"></script>
 <script src="data.js"></script>
 <script>
 /* ==========================================================================
@@ -277,6 +353,7 @@ const navScroll = document.getElementById("navScroll");
 const navSearch = document.getElementById("navSearch");
 const openGroups = new Set();
 const pages = [];
+const docs = [];
 const groups = [];
 let activeId = "home";
 
@@ -287,6 +364,8 @@ let activeId = "home";
         groups.push({group:n, parents:parents});
         openGroups.add(n.id);
         walk(n.children, parents.concat(n));
+      } else if(!Array.isArray(n.versions)) {
+        docs.push({doc:n, parents:parents});
       } else { pages.push({page:n, parents:parents}); }
     });
   })(CATALOG, []);
@@ -296,6 +375,25 @@ function esc(s){
   return String(s == null ? "" : s)
     .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
     .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+/* ---------- 站点文字配置 ---------- */
+function mainTitle(){ return (SITE && SITE.mainTitle) || "Motic 软件下载中心"; }
+function titleHtml(text, moticColor){
+  const s = String(text == null ? "" : text);
+  const color = moticColor || "var(--red)";
+  return esc(s).replace(/Motic/g, '<span style="color:'+color+'">Motic</span>');
+}
+function applySiteText(){
+  const t = mainTitle();
+  document.title = t;
+  const brand = document.getElementById("brandText");
+  if(brand) brand.innerHTML = titleHtml(t, "var(--red)");
+  const note = document.getElementById("topNote");
+  if(note) note.textContent = (SITE && SITE.topNote) || "";
+  const footer = document.getElementById("footerText");
+  if(footer) footer.innerHTML = titleHtml((SITE && SITE.footerText) || "", "var(--red)");
+  const loginTitle = document.getElementById("loginTitle");
+  if(loginTitle) loginTitle.innerHTML = titleHtml(t, "#fff");
 }
 function findPage(id){ return pages.find(p=>p.page.id===id); }
 function findGroup(id){ return groups.find(g=>g.group.id===id); }
@@ -308,32 +406,52 @@ function crumbs(parents, current){
   return h;
 }
 
+function groupActive(n){
+  if(activeId===n.id) return true;
+  const entry = findPage(activeId);
+  return !!(entry && entry.parents.some(q=>q.id===n.id));
+}
 function renderNav(filter){
   const f = (filter||"").trim().toLowerCase();
   function nodesHtml(nodes, depth){
     let html = "";
     nodes.forEach(n=>{
       if(n.children){
+        // 导航只展示两级：分类 → 子项；更深一级（如 X5/X6 下的通用版/互动版）不显示
+        const showChildren = depth < 1 || !!f;
         const selfMatch = !f || n.name.toLowerCase().includes(f);
-        const childHtml = nodesHtml(n.children, depth+1);
+        const childHtml = showChildren ? nodesHtml(n.children, depth+1) : "";
         if(f && !selfMatch && !childHtml) return;
         const open = f ? true : openGroups.has(n.id);
+        const canExpand = showChildren && n.children.length>0;
         html += '<div class="nav-group">'
-          + '<div class="nav-group-title'+(activeId===n.id?" active":"")+'" style="padding-left:'+(12+depth*14)+'px">'
-          + '<span class="caret-hit" data-toggle="'+esc(n.id)+'"><span class="caret '+(open?"open":"")+'">▶</span></span>'
+          + '<div class="nav-group-title'+(groupActive(n)?" active":"")+'" style="padding-left:'+(12+depth*14)+'px">'
+          + (canExpand
+            ? '<span class="caret-hit" data-toggle="'+esc(n.id)+'"><span class="caret '+(open?"open":"")+'">▶</span></span>'
+            : '<span style="display:inline-block;width:10px"></span>')
           + '<a class="nav-group-name" href="#/g/'+esc(n.id)+'">'+esc(n.name)+'</a></div>'
-          + '<div class="nav-children '+(open?"":"collapsed")+'">'+childHtml+'</div></div>';
+          + (showChildren ? '<div class="nav-children '+(open?"":"collapsed")+'">'+childHtml+'</div>' : '')
+          + '</div>';
       } else {
         if(f && !n.name.toLowerCase().includes(f) && !n.id.toLowerCase().includes(f)) return;
+        const pad = 'padding-left:'+(34+depth*12)+'px';
+        if(!Array.isArray(n.versions)){
+          const url = String(n.url||"").trim();
+          html += url
+            ? '<a class="nav-leaf doc-leaf" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" style="'+pad+'">↗ '+esc(n.name)+'</a>'
+            : '<span class="nav-leaf" style="'+pad+';opacity:.65">'+esc(n.name)+'（待填写）</span>';
+          return;
+        }
         html += '<a class="nav-leaf '+(activeId===n.id?"active":"")+'" href="#/p/'+esc(n.id)+'" '
-          + 'style="padding-left:'+(34+depth*12)+'px">'+esc(n.name)+'</a>';
+          + 'style="'+pad+'">'+esc(n.name)+'</a>';
       }
     });
     return html;
   }
   const homeActive = activeId==="home" ? " active" : "";
   const body = nodesHtml(CATALOG, 0);
-  navScroll.innerHTML = '<a class="nav-leaf'+homeActive+'" href="#/home" style="padding-left:20px;font-weight:700">🏠 下载首页</a>'
+  const homeIco = '<svg class="nav-home-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.8 12h3.1v8.2h5.4v-5.6h3.4v5.6h5.4V12h3.1L12 2.6z"/></svg>';
+  navScroll.innerHTML = '<a class="nav-leaf'+homeActive+'" href="#/home" style="padding-left:20px;font-weight:700">'+homeIco+'下载首页</a>'
     + (body || '<div class="nav-empty">没有匹配的软件</div>');
 }
 
@@ -357,14 +475,22 @@ function demoBanner(){
 
 function renderHome(){
   activeId = "home";
+  function chipsHtml(nodes){
+    return nodes.map(n=>{
+      if(!n.children && !Array.isArray(n.versions)){
+        const url = String(n.url||"").trim();
+        return url
+          ? '<a class="chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(n.name)+' &nbsp;↗</a>'
+          : '<span class="chip todo">'+esc(n.name)+'（待填写）</span>';
+      }
+      const target = n.children ? '#/g/'+esc(n.id) : '#/p/'+esc(n.id);
+      return '<a class="chip" href="'+target+'">'+esc(n.name)+' &nbsp;›</a>';
+    }).join("");
+  }
   const cards = CATALOG.map(group=>{
-    const links = [];
-    (function collect(nodes){
-      nodes.forEach(n=> n.children ? collect(n.children) : links.push(n));
-    })(group.children);
     return '<div class="cat-card"><div class="cat-card-head"><a href="#/g/'+esc(group.id)+'">'+esc(group.name)+'</a>'
-      + '<small>'+links.length+' 项</small></div><div class="cat-card-body">'
-      + links.map(p=>'<a class="chip" href="#/p/'+esc(p.id)+'">'+esc(p.name)+' &nbsp;›</a>').join("")
+      + '<small>'+group.children.length+' 项</small></div><div class="cat-card-body">'
+      + chipsHtml(group.children)
       + '</div></div>';
   }).join("");
 
@@ -382,8 +508,8 @@ function renderHome(){
 
   mainEl.innerHTML =
       '<div class="crumb"><span class="cur">下载首页</span></div>'
-    + '<div class="hero"><div class="hero-eyebrow">MOTIC SOFTWARE DOWNLOAD</div>'
-    + '<h1><span style="color:#fff">Motic</span> 软件下载中心</h1>'
+    + '<div class="hero">'
+    + '<h1>'+titleHtml(mainTitle(), "#fff")+'</h1>'
     + '<p>提供互动软件、Analysis 系列软件、通用软件、数字切片系列软件以及 X 相机固件的版本说明与下载入口。请在左侧目录中选择对应产品。</p></div>'
     + demoBanner()
     + '<div class="section-bar"><h2>软件分类</h2><span class="hint">共 '+pages.length+' 个下载页面</span></div>'
@@ -397,27 +523,80 @@ function renderGroupPage(entry){
   activeId = entry.group.id;
   const g = entry.group;
   const children = g.children || [];
-  const cards = children.map(n=>{
-    if(n.children){
-      return '<a class="cat-card" href="#/g/'+esc(n.id)+'"><div class="cat-card-head">'+esc(n.name)
-        + '<small>子目录</small></div><div class="cat-card-body">包含 '+n.children.length+' 个条目 &nbsp;›</div></a>';
-    }
-    const v = n.versions && n.versions[0];
-    return '<a class="cat-card" href="#/p/'+esc(n.id)+'"><div class="cat-card-head">'+esc(n.name)
-      + '<small>'+(v ? esc(v.version) : '暂无版本')+'</small></div><div class="cat-card-body">'
-      + esc(n.desc || '查看版本更新日志与下载入口')
-      + (v ? '<div style="font-size:12px;color:var(--muted);margin-top:6px">更新于 '+esc(v.date)+'</div>' : '')
-      + '</div></a>';
-  }).join("");
+  if(g.type==="docs"){
+    const rows = children.map(n=>{
+      const url = String(n.url||"").trim();
+      const body = '<span class="doc-ico">▤</span><span style="flex:1">'
+        + '<span class="doc-name">'+esc(n.name)+'</span>'
+        + (n.desc ? '<div class="doc-desc">'+esc(n.desc)+'</div>' : '')
+        + '</span><span class="doc-arrow">↗</span>';
+      return url
+        ? '<a class="doc-item" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+body+'</a>'
+        : '<div class="doc-item" style="opacity:.7">'+body.replace('↗','待填写')+'</div>';
+    }).join("");
+    mainEl.innerHTML =
+        '<div class="crumb">'+crumbs(entry.parents, g.name)+'</div>'
+      + '<div class="hero">'
+        + '<h1>'+esc(g.name)+'</h1><p>'+esc(g.desc || '点击文档名称可直接打开对应的说明文档。')+'</p></div>'
+      + demoBanner()
+      + '<div class="section-bar"><h2>文档列表</h2><span class="hint">共 '+children.length+' 篇</span></div>'
+      + '<div class="section-line"></div>'
+      + (rows || '<div class="card" style="padding:24px;text-align:center;color:var(--muted)">该栏目下暂时没有文档</div>');
+    return;
+  }
+  function versionList(page){
+    if(!page.versions || !page.versions.length) return '<div style="color:var(--muted);font-size:13px">暂无版本</div>';
+    return '<div class="ver-list">' + page.versions.map((v,i)=>
+      '<a class="ver-link" href="#/p/'+esc(page.id)+'?v='+encodeURIComponent(v.version)+'">'
+      + esc(v.version)
+      + (i===0 ? '<span class="mini-badge">最新</span>' : '')
+      + '<span class="ver-date">'+esc(v.date)+'</span></a>').join("") + '</div>';
+  }
+  function compactTable(groupNode){
+    const rows = [];
+    (function collect(nodes, prefix){
+      nodes.forEach(n=>{
+        if(n.children) collect(n.children, prefix.concat(n.name));
+        else rows.push({label: prefix.concat(n.name).join(" / "), page:n});
+      });
+    })(groupNode.children||[], []);
+    if(!rows.length) return '<div style="color:var(--muted);font-size:13px">暂无版本</div>';
+    return '<div class="ver-table">'
+      + '<div class="ver-row head"><span>版本类型</span><span>版本号</span><span>更新日期</span></div>'
+      + rows.map(r=>{
+        const vs = r.page.versions||[];
+        const verCell = vs.length ? vs.map((v,i)=>
+          '<a class="ver-inline" href="#/p/'+esc(r.page.id)+'?v='+encodeURIComponent(v.version)+'">'
+          + esc(v.version) + (i===0?'<span class="mini-badge">最新</span>':'') + '</a>').join(" &nbsp; ") : '—';
+        return '<div class="ver-row"><span class="ver-name">'+esc(r.label)+'</span>'
+          + '<span>'+verCell+'</span><span>'+(vs.length?esc(vs[0].date):'—')+'</span></div>';
+      }).join("") + '</div>';
+  }
+  function blocksHtml(nodes){
+    return nodes.map(n=>{
+      if(!n.children && !Array.isArray(n.versions)){
+        const url = String(n.url||"").trim();
+        return '<section class="group-block"><h3 class="block-head">'
+          + (url ? '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(n.name)+' ↗</a>' : esc(n.name))
+          + '</h3><div class="block-body">'+(n.desc?esc(n.desc):'点击标题打开文档')+'</div></section>';
+      }
+      if(n.children){
+        return '<section class="group-block">'
+          + '<h3 class="block-head"><a href="#/g/'+esc(n.id)+'">'+esc(n.name)+'</a></h3>'
+          + '<div class="block-body">'+compactTable(n)+'</div></section>';
+      }
+      return '<section class="group-block">'
+        + '<h3 class="block-head"><a href="#/p/'+esc(n.id)+'">'+esc(n.name)+'</a></h3>'
+        + '<div class="block-body">'+versionList(n)+'</div></section>';
+    }).join("");
+  }
   mainEl.innerHTML =
       '<div class="crumb">'+crumbs(entry.parents, g.name)+'</div>'
-    + '<div class="hero"><div class="hero-eyebrow">SOFTWARE CATEGORY</div>'
-      + '<h1>'+esc(g.name)+'</h1><p>'+esc(g.desc || '该分类下的软件与固件下载入口。')+'</p></div>'
+    + '<div class="hero">'
+      + '<h1>'+esc(g.name)+'</h1><p>'+esc(g.desc || '该分类下的软件与固件版本索引，点击版本可查看更新日志并下载。')+'</p></div>'
     + demoBanner()
-    + '<div class="section-bar"><h2>包含内容</h2><span class="hint">共 '+children.length+' 项</span></div>'
-    + '<div class="section-line"></div>'
-    + (cards || '<div class="card" style="padding:24px;text-align:center;color:var(--muted)">该分类下暂时没有内容</div>')
-    + '<div class="home-grid">'+cards+'</div>';
+    + (children.length ? blocksHtml(children)
+      : '<div class="card" style="margin-top:18px;padding:24px;text-align:center;color:var(--muted)">该分类下暂时没有内容</div>');
 }
 
 function renderPage(entry){
@@ -426,7 +605,7 @@ function renderPage(entry){
   const latest = page.versions[0];
   const versions = page.versions.map((v,i)=>{
     const notes = (v.notes||[]).map(n=>'<li>'+esc(n)+'</li>').join("");
-    return '<article class="version-card">'
+    return '<article class="version-card" data-version="'+esc(v.version)+'">'
       + '<div class="version-head"><h3>'+esc(v.version)+'</h3>'
       + '<span class="version-date">'+esc(v.date)+'</span>'
       + (i===0 ? '<span class="badge">最新版本</span>' : '<span class="badge gray">历史版本</span>')
@@ -436,7 +615,7 @@ function renderPage(entry){
 
   mainEl.innerHTML =
       '<div class="crumb">'+crumbs(entry.parents, page.name)+'</div>'
-    + '<div class="hero"><div class="hero-eyebrow">'+esc(entry.parents.map(q=>q.name).join(" / "))+'</div>'
+    + '<div class="hero">'
       + '<h1>'+esc(page.name)+'</h1><p>'+esc(page.desc||"版本更新日志与下载入口。")+'</p>'
       + (page.folder ? '<div class="hero-actions"><a class="btn-outline" href="'+esc(page.folder)+'" target="_blank" rel="noopener noreferrer">☁ 打开网盘文件夹</a></div>' : '')
       + '</div>'
@@ -448,19 +627,84 @@ function renderPage(entry){
 }
 
 function route(){
-  const hash = location.hash.replace(/^#\/?/,"");
-  if(hash.startsWith("p/")){
-    const entry = findPage(hash.slice(2));
-    if(entry) renderPage(entry); else renderHome();
-  } else if(hash.startsWith("g/")){
-    const entry = findGroup(hash.slice(2));
+  const raw = location.hash.replace(/^#\/?/,"");
+  const qi = raw.indexOf("?");
+  const path = qi < 0 ? raw : raw.slice(0, qi);
+  const targetVer = new URLSearchParams(qi < 0 ? "" : raw.slice(qi+1)).get("v");
+  let isPage = false;
+  if(path.startsWith("p/")){
+    const entry = findPage(path.slice(2));
+    if(entry){ renderPage(entry); isPage = true; } else renderHome();
+  } else if(path.startsWith("g/")){
+    const entry = findGroup(path.slice(2));
     if(entry) renderGroupPage(entry); else renderHome();
   } else renderHome();
   renderNav(navSearch.value);
   document.body.classList.remove("nav-open");
-  window.scrollTo({top:0, behavior:"auto"});
+  if(isPage && targetVer){
+    const target = Array.from(mainEl.querySelectorAll("[data-version]"))
+      .find(el=>el.dataset.version===targetVer);
+    if(target){ target.scrollIntoView({behavior:"auto", block:"start"}); target.classList.add("focus"); }
+    else window.scrollTo({top:0, behavior:"auto"});
+  } else {
+    window.scrollTo({top:0, behavior:"auto"});
+  }
 }
 
+/* ---------- 登录门禁 ---------- */
+const AUTH_KEY = "motic_auth_session";
+function authUsers(){
+  return (typeof AUTH!=="undefined" && AUTH && Array.isArray(AUTH.users)) ? AUTH.users : [];
+}
+function authToken(u,p){
+  try{ return u+":"+btoa(unescape(encodeURIComponent(p))); }catch(e){ return u+":"+p; }
+}
+function loginEnabled(){ return !!(SITE && SITE.loginEnabled); }
+function authenticated(){
+  if(!loginEnabled()) return true;
+  const saved = localStorage.getItem(AUTH_KEY);
+  if(!saved) return false;
+  const u = authUsers().find(x=>x.username===saved.split(":")[0]);
+  return !!u && authToken(u.username,u.password)===saved;
+}
+function currentUser(){
+  const saved = localStorage.getItem(AUTH_KEY)||"";
+  const u = saved.split(":")[0];
+  return authUsers().find(x=>x.username===u) || null;
+}
+function renderAuthName(){
+  const el = document.getElementById("authName");
+  const user = loginEnabled() ? currentUser() : null;
+  const label = user ? (user.name || user.username) : "";
+  el.textContent = label;
+  el.hidden = !label;
+}
+function showLogin(){
+  document.body.classList.add("auth-locked");
+  document.getElementById("loginMask").hidden = false;
+  document.getElementById("btnLogout").hidden = true;
+  document.getElementById("authName").hidden = true;
+}
+function unlock(){
+  document.body.classList.remove("auth-locked");
+  document.getElementById("loginMask").hidden = true;
+  document.getElementById("btnLogout").hidden = !loginEnabled();
+  renderAuthName();
+  route();
+}
+function doLogin(){
+  const u = document.getElementById("loginUser").value.trim();
+  const p = document.getElementById("loginPass").value;
+  const list = authUsers();
+  const found = list.find(x=>x.username===u && x.password===p);
+  if(!found){
+    document.getElementById("loginError").textContent = list.length ? "用户名或密码错误" : "暂时无法登录，请联系管理员";
+    return;
+  }
+  document.getElementById("loginError").textContent = "";
+  localStorage.setItem(AUTH_KEY, authToken(u,p));
+  unlock();
+}
 navScroll.addEventListener("click", e=>{
   const toggle = e.target.closest("[data-toggle]");
   if(!toggle) return;
@@ -471,8 +715,14 @@ navScroll.addEventListener("click", e=>{
 });
 navSearch.addEventListener("input", ()=>renderNav(navSearch.value));
 document.getElementById("navToggle").addEventListener("click", ()=>document.body.classList.toggle("nav-open"));
-window.addEventListener("hashchange", route);
-route();
+document.getElementById("btnLogin").addEventListener("click", doLogin);
+document.getElementById("btnLogout").addEventListener("click", ()=>{ localStorage.removeItem(AUTH_KEY); location.reload(); });
+["loginUser","loginPass"].forEach(id=>document.getElementById(id).addEventListener("keydown", e=>{
+  if(e.key==="Enter") doLogin();
+}));
+window.addEventListener("hashchange", ()=>{ if(authenticated()) route(); else showLogin(); });
+applySiteText();
+if(loginEnabled() && !authenticated()) showLogin(); else unlock();
 </script>
 </body>
 </html>
