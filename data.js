@@ -389,5 +389,25 @@ const CATALOG = [
       }
     ],
     "desc": ""
+  },
+  {
+    "id": "docs-mxikuyq3pdw8",
+    "name": "常用工具说明文档",
+    "type": "docs",
+    "desc": "售后常用工具的说明文档。",
+    "children": [
+      {
+        "id": "doc-mxikv81n4ufb",
+        "name": "互动工具箱3.0使用手册",
+        "url": "doc/toolbox.html",
+        "desc": "互动工具箱3.0支持网络互动的桌号班级设置，X系列相机的批量设置与修复，可以大大提高工程师在日常互动安装、维护过程中的效率。"
+      },
+      {
+        "id": "doc-analysis-pro",
+        "name": "Motic Analysis Pro 用户使用手册",
+        "url": "doc/analysis-pro.html",
+        "desc": "从图像采集、景深合成、图像拼接到 2D/3D 测量、自动计数与数据导出，按使用流程重新编排的完整说明书。"
+      }
+    ]
   }
 ];

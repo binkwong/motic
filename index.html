@@ -212,7 +212,9 @@ Motic 软件下载中心 · 静态网站
   }
   .chip:hover{border-color:var(--red);color:var(--red);background:var(--red-light)}
   .chip.todo{color:var(--muted);background:#f6f6f6}
-  .doc-leaf{color:var(--red-dark)}
+  .nav-leaf.doc-leaf{color:rgba(255,255,255,.86)}
+  .nav-leaf.doc-leaf:hover{color:#fff}
+  .nav-leaf.doc-leaf.active{color:#fff}
   .doc-item{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;margin-bottom:9px;
     background:#fff;border:1px solid var(--line);border-radius:7px}
   .doc-item:hover{border-color:var(--red);background:var(--red-light)}
@@ -362,7 +364,6 @@ let activeId = "home";
     nodes.forEach(n=>{
       if(n.children){
         groups.push({group:n, parents:parents});
-        openGroups.add(n.id);
         walk(n.children, parents.concat(n));
       } else if(!Array.isArray(n.versions)) {
         docs.push({doc:n, parents:parents});
