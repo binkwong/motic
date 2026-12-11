@@ -89,6 +89,11 @@ const AUTH = {
       "name": "许金坡",
       "username": "xujp",
       "password": "motic1234"
+    },
+    {
+      "name": "董鹏",
+      "username": "dongp",
+      "password": "motic1234"
     }
   ]
 };
