@@ -47,8 +47,13 @@
   .layout{display:grid;grid-template-columns:240px 1fr;gap:30px;align-items:start}
   .toc{position:sticky;top:22px;background:var(--card);border:1px solid var(--line);
     border-radius:14px;padding:18px;box-shadow:0 2px 12px rgba(20,40,80,.04);
-    max-height:calc(100vh - 44px);overflow:auto}
-  .toc h3{font-size:14px;color:var(--muted);letter-spacing:1px;margin-bottom:12px;text-transform:uppercase}
+    max-height:calc(100vh - 44px);overflow-y:auto;overscroll-behavior:contain}
+  .toc::-webkit-scrollbar{width:8px}
+  .toc::-webkit-scrollbar-track{background:transparent}
+  .toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+  .toc::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+  .toc h3{font-size:14px;color:var(--muted);letter-spacing:1px;margin-bottom:12px;text-transform:uppercase;
+    position:sticky;top:0;background:var(--card);z-index:1;padding-bottom:4px}
   .toc a{display:block;color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:8px;
     font-size:13.5px;margin-bottom:2px;transition:.15s}
   .toc a:hover{background:var(--blue-l);color:var(--blue)}
@@ -116,7 +121,7 @@
   ul.plain li{margin:4px 0}
   @media (max-width:900px){
     .layout{grid-template-columns:1fr}
-    .toc{position:static;max-height:none}
+    .toc{position:static;max-height:none;overflow:visible}
     .twofig,.grid2{grid-template-columns:1fr}
   }
   @media print{
@@ -149,7 +154,6 @@
     <div class="meta">
       <span>适用：Motic Analysis Pro（含图像 / 测量 / 3D 模块）</span>
       <span>依据官方操作手册整理</span>
-      <span>阅读约 35 分钟</span>
     </div>
   </div>
 </div>
