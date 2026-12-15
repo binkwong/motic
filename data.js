@@ -7,7 +7,7 @@ const SITE = {
   "demoNotice": false,
   "loginEnabled": true,
   "mainTitle": "Motic 技术支持中心",
-  "topNote": "Motic,守护清晰显微视界",
+  "topNote": "Motic技术支持中心,守护清晰显微视界",
   "footerText": "© 2026 Motic 技术支持中心"
 };
 
@@ -398,15 +398,33 @@ const CATALOG = [
     "children": [
       {
         "id": "doc-mxikv81n4ufb",
-        "name": "互动工具箱3.0使用手册",
+        "name": "互动工具箱3.0 简易使用操作手册",
         "url": "doc/toolbox.html",
         "desc": "互动工具箱3.0支持网络互动的桌号班级设置，X系列相机的批量设置与修复，可以大大提高工程师在日常互动安装、维护过程中的效率。"
       },
       {
+        "id": "doc-moticnet-40",
+        "name": "MoticNet 4.0 简易使用操作手册",
+        "url": "doc/moticnet-40.html",
+        "desc": "网络数码互动实验系统操作指南，涵盖教师端课堂管控、师生互动、图像采集分析，以及学生端 App 的使用。"
+      },
+      {
+        "id": "doc-images-plus-31",
+        "name": "Motic Images Plus 3.1 简易使用操作手册",
+        "url": "doc/images-plus-31.html",
+        "desc": "合并 Images Plus 3.1 与动态成像模块两份手册，涵盖画质调节、拍照录像、图像处理、测量计数与校准标定。"
+      },
+      {
         "id": "doc-analysis-pro",
-        "name": "Motic Analysis Pro 用户使用手册",
+        "name": "Motic Analysis Pro 简易使用操作手册",
         "url": "doc/analysis-pro.html",
         "desc": "从图像采集、景深合成、图像拼接到 2D/3D 测量、自动计数与数据导出，按使用流程重新编排的完整说明书。"
+      },
+      {
+        "id": "doc-analysis-bio",
+        "name": "Motic Analysis BIO 简易使用操作手册",
+        "url": "doc/analysis-bio.html",
+        "desc": "图像采集、EDF 与拼接、校准测量、自动计数、显微镜控制及荧光拍图，按使用流程精简编排的操作指南。"
       }
     ]
   }
