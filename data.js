@@ -425,6 +425,12 @@ const CATALOG = [
         "name": "Motic Analysis BIO 简易使用操作手册",
         "url": "doc/analysis-bio.html",
         "desc": "图像采集、EDF 与拼接、校准测量、自动计数、显微镜控制及荧光拍图，按使用流程精简编排的操作指南。"
+      },
+      {
+        "id": "doc-gateway-setup",
+        "name": "网关初始化设置新手手册",
+        "url": "doc/gateway-setup.html",
+        "desc": "从网关出厂设置到可正常上网的完整图文指南，涵盖设备接线、登录改密、修改内网 IP 与 DHCP、刷新网卡、AP 上线与无线参数配置。"
       }
     ]
   }
